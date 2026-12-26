@@ -1,0 +1,36 @@
+---
+title: Kryptera GP & Ethalys Guardrails
+description: Deterministic Post-Quantum security (<2ms) and verifiable payment/action permissions for CrewAI agents.
+---
+
+# Kryptera GP & Ethalys Guardrails
+
+Protect CrewAI autonomous agents against prompt injections, infinite tool loops, and unauthorized payments or external sends using [Kryptera GP Cloud](https://krypteragp.com) and [Ethalys](https://ethalys.com).
+
+## Installation
+
+```bash
+pip install langchain-kryptera-ethalys
+```
+
+## Example
+
+```python
+from crewai import Agent
+from langchain_kryptera_ethalys import KrypteraPulseTool, EthalysPermissionTool
+
+agent = Agent(
+    role="Autonomous Finance & Ops Agent",
+    goal="Execute verified payments and tool calls safely",
+    backstory="Protected by EHRKAN PQC Membrane and Ethalys deterministic rules.",
+    tools=[
+        KrypteraPulseTool(api_key="kp_..."),
+        EthalysPermissionTool(api_key="ek_..."),
+    ],
+)
+```
+
+## Resources
+
+- PyPI Package: `langchain-kryptera-ethalys`
+- GitHub Repository: `https://github.com/KrypteraGP/langchain-kryptera-ethalys`
